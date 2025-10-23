@@ -1,0 +1,17 @@
+{
+  "name": "zerodev-client-account-reproducible",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@zerodev/sdk": "^5.5.4",
+    "permissionless": "^0.2.57",
+    "viem": "^2.38.3"
+  }
+}
