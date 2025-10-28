@@ -39,7 +39,8 @@ async function getZerodevClient() {
       address: entryPoint.address,
       version: entryPointVersion,
     },
-    version: '0.3.1',
+    version: '0.3.3',
+    useMetaFactory: 'optional',
   });
   console.log('-> Account address', account.address);
 
@@ -54,8 +55,15 @@ async function getZerodevClient() {
   return smartAccountClient;
 }
 
-getZerodevClient().then((client) => {
-  console.log('-> Zerodev client initialized, address:', client.account.address);
+getZerodevClient().then(async (client) => {
+  console.log('-> Zerodev client initialized, address:', client.account?.address);
+  const nonces = await Promise.all([
+    client.account?.getNonce({ key: 1n }),
+    client.account?.getNonce({ key: 2n }),
+  ]);
+  console.log('-> Nonce for key 1:', nonces[0]);
+  console.log('-> Nonce for key 2:', nonces[1]);
+  console.log('-> Nonce equality check:', nonces[0] === nonces[1]);
 }).catch((error) => {
   console.error(error);
   process.exit(1);
